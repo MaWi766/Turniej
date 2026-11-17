@@ -56,9 +56,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     // onResult dostaje null (sukces) albo tekst błędu: ekran sam decyduje, jak go pokazać.
 
     fun saveTournament(name: String, discipline: String, date: Long,
-                       win: Int?, draw: Int?, loss: Int?, onResult: (String?) -> Unit) {
+                       win: Int?, draw: Int?, loss: Int?, durationMin: Int?,
+                       onResult: (String?) -> Unit) {
         viewModelScope.launch {
-            onResult(repo.saveTournament(tournament.value, name, discipline, date, win, draw, loss))
+            onResult(repo.saveTournament(tournament.value, name, discipline, date, win, draw, loss, durationMin))
         }
     }
 

@@ -16,7 +16,8 @@ data class Tournament(
     val date: Long,
     val pointsForWin: Int = 3,
     val pointsForDraw: Int = 1,
-    val pointsForLoss: Int = 0
+    val pointsForLoss: Int = 0,
+    val matchDurationMin: Int? = null   // czas meczu w minutach; null = brak określonego czasu
 )
 
 @Entity(

@@ -4,21 +4,23 @@ import android.database.sqlite.SQLiteConstraintException
 import pl.mawi.TeleTurniej.domain.RoundRobin
 import pl.mawi.TeleTurniej.domain.Rules
 
-// Funkcje zapisu zwracają String? : null = sukces, tekst = komunikat błędu dla użytkownika.
+// Funkcje zapisu zwracają null (sukces) albo tekst błędu dla użytkownika.
 class Repository(private val db: AppDatabase) {
 
     fun observeTournament() = db.tournamentDao().observeCurrent()
     fun observeTeams(tournamentId: Long) = db.teamDao().observeByTournament(tournamentId)
     fun observeMatches(tournamentId: Long) = db.matchDao().observeByTournament(tournamentId)
 
-    suspend fun saveTournament(current: Tournament?, name: String, discipline: String, date: Long,
-                               win: Int?, draw: Int?, loss: Int?): String? {
-        Rules.validateTournament(name, discipline, win, draw, loss)?.let { return it }
-        // "?.let { return it }" znaczy: jeśli jest błąd, natychmiast go zwróć i zakończ funkcję.
+    suspend fun saveTournament(
+        current: Tournament?, name: String, discipline: String, date: Long,
+        win: Int?, draw: Int?, loss: Int?, durationMin: Int?
+    ): String? {
+        Rules.validateTournament(name, discipline, win, draw, loss, durationMin)?.let { return it }
         val t = Tournament(
-            id = current?.id ?: 0,                  // edycja zachowuje ID, nowy dostaje 0 → baza nada
+            id = current?.id ?: 0,
             name = name.trim(), discipline = discipline.trim(), date = date,
-            pointsForWin = win!!, pointsForDraw = draw!!, pointsForLoss = loss!!  // "!!": walidacja już sprawdziła, że nie ma null
+            pointsForWin = win!!, pointsForDraw = draw!!, pointsForLoss = loss!!,
+            matchDurationMin = durationMin
         )
         if (current == null) db.tournamentDao().insert(t) else db.tournamentDao().update(t)
         return null
@@ -28,20 +30,24 @@ class Repository(private val db: AppDatabase) {
         val existing = db.teamDao().getByTournament(tournamentId)
         Rules.validateTeamName(name, existing)?.let { return it }
         return try {
-            db.teamDao().insert(Team(tournamentId = tournamentId, name = name.trim())); null
+            db.teamDao().insert(Team(tournamentId = tournamentId, name = name.trim()))
+            null
         } catch (e: SQLiteConstraintException) {
-            "Nie udało się zapisać drużyny (konflikt danych)."   // druga linia obrony: baza też pilnuje
+            "Nie udało się zapisać drużyny (konflikt danych)."
         }
     }
 
-    suspend fun deleteTeam(team: Team) = db.teamDao().delete(team)   // CASCADE usuwa też jej mecze
+    suspend fun deleteTeam(team: Team) = db.teamDao().delete(team)
 
     suspend fun saveMatch(match: Match): String? {
         val clean = match.copy(field = match.field.trim())
+        // Czas meczu bierzemy z ustawień turnieju, do którego należy mecz.
+        val tournament = db.tournamentDao().getById(clean.tournamentId)
+            ?: return "Nie znaleziono turnieju."
         val teamIds = db.teamDao().getByTournament(clean.tournamentId).map { it.id }.toSet()
         val others = db.matchDao().getByTournament(clean.tournamentId)
-            .filter { it.id != clean.id }          // przy edycji nie porównuj meczu z samym sobą
-        Rules.validateMatch(clean, teamIds, others)?.let { return it }
+            .filter { it.id != clean.id }
+        Rules.validateMatch(clean, teamIds, others, tournament.matchDurationMin)?.let { return it }
         return try {
             if (clean.id == 0L) db.matchDao().insert(clean) else db.matchDao().update(clean)
             null

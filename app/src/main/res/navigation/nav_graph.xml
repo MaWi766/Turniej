@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/tournamentFragment">
+
+    <fragment
+        android:id="@+id/tournamentFragment"
+        android:name="pl.mawi.TeleTurniej.ui.TournamentFragment"
+        android:label="@string/nav_tournament" />
+
+    <fragment
+        android:id="@+id/teamsFragment"
+        android:name="pl.mawi.TeleTurniej.ui.PlaceholderFragment"
+        android:label="@string/nav_teams" />
+
+    <fragment
+        android:id="@+id/scheduleFragment"
+        android:name="pl.mawi.TeleTurniej.ui.PlaceholderFragment"
+        android:label="@string/nav_schedule" />
+
+    <fragment
+        android:id="@+id/standingsFragment"
+        android:name="pl.mawi.TeleTurniej.ui.PlaceholderFragment"
+        android:label="@string/nav_standings" />
+</navigation>

@@ -1,3 +1,22 @@
 <resources>
     <string name="app_name">TeleTurniej</string>
+    <string name="nav_tournament">Turniej</string>
+    <string name="nav_teams">Drużyny</string>
+    <string name="nav_schedule">Terminarz</string>
+    <string name="nav_standings">Tabela</string>
+
+    <string name="placeholder_text">Ten ekran powstanie w kolejnym etapie.</string>
+
+    <string name="tournament_hint_empty">Nie masz jeszcze turnieju. Wypełnij formularz i zapisz.</string>
+    <string name="tournament_name">Nazwa turnieju</string>
+    <string name="tournament_discipline">Dyscyplina (np. piłka nożna, siatkówka)</string>
+    <string name="tournament_date">Data turnieju</string>
+    <string name="tournament_points_win">Punkty za zwycięstwo</string>
+    <string name="tournament_points_draw">Punkty za remis</string>
+    <string name="tournament_points_loss">Punkty za porażkę</string>
+    <string name="tournament_duration">Czas meczu w minutach (opcjonalnie)</string>
+    <string name="tournament_save">Zapisz turniej</string>
+    <string name="tournament_saved">Turniej zapisany</string>
+    <string name="error_duration_number">Czas meczu musi być liczbą całkowitą (lub zostaw puste).</string>
+    <string name="error_pick_date">Wybierz datę turnieju.</string>
 </resources>

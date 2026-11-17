@@ -16,6 +16,9 @@ interface TournamentDao {
     // więc ekran odświeży się sam po każdej zmianie w tabeli.
     @Query("SELECT * FROM tournaments ORDER BY id LIMIT 1")
     fun observeCurrent(): Flow<Tournament?>
+
+    @Query("SELECT * FROM tournaments WHERE id = :id")
+    suspend fun getById(id: Long): Tournament?
 }
 
 @Dao
