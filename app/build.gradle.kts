@@ -36,7 +36,7 @@ android {
     }
 }
 
-dependencies {val roomVersion = "2.6.1"
+dependencies {val roomVersion = "2.8.4"
     implementation("androidx.room:room-runtime:$roomVersion")   // baza SQLite
     implementation("androidx.room:room-ktx:$roomVersion")       // Room + korutyny i Flow
     ksp("androidx.room:room-compiler:$roomVersion")             // generator kodu bazy
