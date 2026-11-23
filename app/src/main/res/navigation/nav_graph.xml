@@ -11,16 +11,22 @@
 
     <fragment
         android:id="@+id/teamsFragment"
-        android:name="pl.mawi.TeleTurniej.ui.PlaceholderFragment"
+        android:name="pl.mawi.TeleTurniej.ui.TeamsFragment"
         android:label="@string/nav_teams" />
 
     <fragment
         android:id="@+id/scheduleFragment"
-        android:name="pl.mawi.TeleTurniej.ui.PlaceholderFragment"
+        android:name="pl.mawi.TeleTurniej.ui.ScheduleFragment"
         android:label="@string/nav_schedule" />
 
     <fragment
         android:id="@+id/standingsFragment"
-        android:name="pl.mawi.TeleTurniej.ui.PlaceholderFragment"
+        android:name="pl.mawi.TeleTurniej.ui.StandingsFragment"
         android:label="@string/nav_standings" />
+
+    <fragment
+        android:id="@+id/matchDetailFragment"
+        android:name="pl.mawi.TeleTurniej.ui.MatchDetailFragment"
+        android:label="@string/match_title_edit" />
+
 </navigation>

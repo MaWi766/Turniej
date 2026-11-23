@@ -1,4 +1,4 @@
-package pl.mawi.TeleTurniej.UI
+package pl.mawi.TeleTurniej.ui
 
 import android.os.Bundle
 import android.view.LayoutInflater

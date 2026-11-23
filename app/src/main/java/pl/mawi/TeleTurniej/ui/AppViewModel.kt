@@ -1,27 +1,32 @@
-package pl.mawi.TeleTurniej.UI
+package pl.mawi.TeleTurniej.ui
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import pl.mawi.TeleTurniej.data.*
+import pl.mawi.TeleTurniej.data.AppDatabase
+import pl.mawi.TeleTurniej.data.Match
+import pl.mawi.TeleTurniej.data.Repository
+import pl.mawi.TeleTurniej.data.Team
+import pl.mawi.TeleTurniej.data.Tournament
 import pl.mawi.TeleTurniej.domain.StandingRow
 import pl.mawi.TeleTurniej.domain.StandingsCalculator
-
-// Mecz + czytelne nazwy drużyn: tego potrzebuje lista terminarza.
-data class MatchItem(val match: Match, val homeName: String, val awayName: String)
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class AppViewModel(app: Application) : AndroidViewModel(app) {
     private val repo = Repository(AppDatabase.get(app))
 
-    // StateFlow = strumień, który ZAWSZE ma bieżącą wartość (.value). Ekrany go obserwują.
     val tournament: StateFlow<Tournament?> = repo.observeTournament()
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
-    // Drużyny bieżącego turnieju. flatMapLatest: gdy zmieni się turniej, przełącz się na nowy strumień.
     val teams: StateFlow<List<Team>> = tournament
         .flatMapLatest { t -> if (t == null) flowOf(emptyList()) else repo.observeTeams(t.id) }
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
@@ -33,7 +38,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     // Filtr terminarza: null = wszystkie drużyny, inaczej ID wybranej drużyny.
     val selectedTeamId = MutableStateFlow<Long?>(null)
 
-    // Lista do terminarza: mecze (chronologicznie, bo DAO sortuje po czasie) po filtrze, z nazwami.
     val matchItems: StateFlow<List<MatchItem>> =
         combine(teams, matches, selectedTeamId) { ts, ms, sel ->
             val names = ts.associate { it.id to it.name }
@@ -41,8 +45,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 .map { MatchItem(it, names[it.homeTeamId] ?: "?", names[it.awayTeamId] ?: "?") }
         }.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
-    // Tabela. combine odpala się przy KAŻDEJ zmianie turnieju, drużyn lub meczów,
-    // więc po zapisie wyniku tabela przelicza się sama.
     val standings: StateFlow<List<StandingRow>> =
         combine(tournament, teams, matches) { t, ts, ms ->
             if (t == null) emptyList()
@@ -52,12 +54,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     // Wybrana w formularzu data turnieju (zanim zapiszesz). Przeżywa obrót ekranu.
     var tournamentDraftDate: Long? = null
 
-    // --- Akcje. launch { } = uruchom w tle (jak wywołanie async bez await).
-    // onResult dostaje null (sukces) albo tekst błędu: ekran sam decyduje, jak go pokazać.
-
-    fun saveTournament(name: String, discipline: String, date: Long,
-                       win: Int?, draw: Int?, loss: Int?, durationMin: Int?,
-                       onResult: (String?) -> Unit) {
+    fun saveTournament(
+        name: String, discipline: String, date: Long,
+        win: Int?, draw: Int?, loss: Int?, durationMin: Int?,
+        onResult: (String?) -> Unit
+    ) {
         viewModelScope.launch {
             onResult(repo.saveTournament(tournament.value, name, discipline, date, win, draw, loss, durationMin))
         }
@@ -68,13 +69,17 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch { onResult(repo.addTeam(t.id, name)) }
     }
 
-    fun deleteTeam(team: Team) { viewModelScope.launch { repo.deleteTeam(team) } }
+    fun deleteTeam(team: Team) {
+        viewModelScope.launch { repo.deleteTeam(team) }
+    }
 
     fun saveMatch(match: Match, onResult: (String?) -> Unit) {
         viewModelScope.launch { onResult(repo.saveMatch(match)) }
     }
 
-    fun deleteMatch(match: Match) { viewModelScope.launch { repo.deleteMatch(match) } }
+    fun deleteMatch(match: Match) {
+        viewModelScope.launch { repo.deleteMatch(match) }
+    }
 
     fun generateRoundRobin(onResult: (String?) -> Unit) {
         val t = tournament.value ?: return onResult("Najpierw zapisz turniej.")

@@ -1,4 +1,4 @@
-package pl.mawi.TeleTurniej.UI
+package pl.mawi.TeleTurniej.ui
 
 import java.text.SimpleDateFormat
 import java.util.Calendar
