@@ -9,6 +9,8 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface TournamentDao {
+    @Query("DELETE FROM tournaments")
+    suspend fun clearAll()
     @Insert suspend fun insert(tournament: Tournament): Long   // zwraca nadane ID
     @Update suspend fun update(tournament: Tournament)
 

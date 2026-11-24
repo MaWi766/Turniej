@@ -66,7 +66,8 @@ class Repository(private val db: AppDatabase) {
             "Nie udało się zapisać meczu (konflikt danych)."
         }
     }
-
+    // Usuwa turniej razem z drużynami i meczami (CASCADE w bazie).
+    suspend fun clearAll() = db.tournamentDao().clearAll()
     suspend fun deleteMatch(match: Match) = db.matchDao().delete(match)
 
     suspend fun generateRoundRobin(t: Tournament): String? {

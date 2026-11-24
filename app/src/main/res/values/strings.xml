@@ -75,4 +75,9 @@
     <string name="col_diff">+/-</string>
     <string name="col_points">Pkt</string>
     <string name="standings_balance">%1$d:%2$d</string>
+    <string name="tournament_clear">Wyczyść dane (nowy turniej)</string>
+    <string name="tournament_clear_title">Wyczyścić wszystkie dane?</string>
+    <string name="tournament_clear_message">Turniej, wszystkie drużyny, mecze i wyniki zostaną trwale usunięte. Tej operacji nie można cofnąć.</string>
+    <string name="tournament_cleared">Dane wyczyszczone. Możesz utworzyć nowy turniej.</string>
+    <string name="match_cancel">Anuluj (wróć bez zapisywania)</string>
 </resources>

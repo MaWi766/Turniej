@@ -57,7 +57,7 @@ class MatchDetailFragment : Fragment() {
         binding.actvAway.setAdapter(ArrayAdapter(requireContext(), android.R.layout.simple_list_item_1, names))
         binding.actvHome.setOnItemClickListener { _, _, pos, _ -> form.homeId = teams[pos].id }
         binding.actvAway.setOnItemClickListener { _, _, pos, _ -> form.awayId = teams[pos].id }
-
+        binding.btnCancelMatch.setOnClickListener { findNavController().popBackStack() }
         // Wypełnij formularz danymi meczu tylko RAZ (nie po obrocie ekranu).
         if (!form.loaded) {
             initForm()

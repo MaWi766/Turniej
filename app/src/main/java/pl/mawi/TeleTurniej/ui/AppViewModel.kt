@@ -80,7 +80,14 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun deleteMatch(match: Match) {
         viewModelScope.launch { repo.deleteMatch(match) }
     }
-
+    fun clearAll(onDone: () -> Unit) {
+        viewModelScope.launch {
+            repo.clearAll()
+            selectedTeamId.value = null     // wyczyść filtr terminarza
+            tournamentDraftDate = null
+            onDone()
+        }
+    }
     fun generateRoundRobin(onResult: (String?) -> Unit) {
         val t = tournament.value ?: return onResult("Najpierw zapisz turniej.")
         viewModelScope.launch { onResult(repo.generateRoundRobin(t)) }

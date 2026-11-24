@@ -151,6 +151,13 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="@string/match_save" />
+        <Button
+            android:id="@+id/btnCancelMatch"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/match_cancel" />
 
         <Button
             android:id="@+id/btnDeleteMatch"
