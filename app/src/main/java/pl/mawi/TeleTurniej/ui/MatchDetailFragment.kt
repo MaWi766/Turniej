@@ -26,16 +26,16 @@ class MatchDetailFragment : Fragment() {
     private var _binding: FragmentMatchDetailBinding? = null
     private val binding get() = _binding!!
 
-    private val vm: pl.mawi.TeleTurniej.ui.AppViewModel by activityViewModels()   // wspólne dane aplikacji
-    private val form: MatchFormViewModel by viewModels()   // kieszeń tego formularza
+    private val vm: pl.mawi.TeleTurniej.ui.AppViewModel by activityViewModels()
+    private val form: MatchFormViewModel by viewModels()
 
-    private var matchId = 0L          // 0 = nowy mecz, inaczej numer edytowanego meczu
+    private var matchId = 0L
     private var existing: Match? = null
     private var teams: List<Team> = emptyList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        matchId = arguments?.getLong("matchId") ?: 0L   // numer przekazany z Terminarza
+        matchId = arguments?.getLong("matchId") ?: 0L
     }
 
     override fun onCreateView(
@@ -51,14 +51,14 @@ class MatchDetailFragment : Fragment() {
         teams = vm.teams.value
         existing = if (matchId == 0L) null else vm.matches.value.firstOrNull { it.id == matchId }
 
-        // Listy rozwijane z nazwami drużyn. Po wyborze zapamiętujemy numer drużyny.
+
         val names = teams.map { it.name }
         binding.actvHome.setAdapter(ArrayAdapter(requireContext(), android.R.layout.simple_list_item_1, names))
         binding.actvAway.setAdapter(ArrayAdapter(requireContext(), android.R.layout.simple_list_item_1, names))
         binding.actvHome.setOnItemClickListener { _, _, pos, _ -> form.homeId = teams[pos].id }
         binding.actvAway.setOnItemClickListener { _, _, pos, _ -> form.awayId = teams[pos].id }
         binding.btnCancelMatch.setOnClickListener { findNavController().popBackStack() }
-        // Wypełnij formularz danymi meczu tylko RAZ (nie po obrocie ekranu).
+
         if (!form.loaded) {
             initForm()
             form.loaded = true
@@ -72,7 +72,7 @@ class MatchDetailFragment : Fragment() {
         binding.btnDeleteMatch.setOnClickListener { confirmDelete() }
     }
 
-    // Pierwsze wypełnienie: dane istniejącego meczu albo wartości domyślne dla nowego.
+
     private fun initForm() {
         val m = existing
         if (m != null) {
@@ -94,7 +94,7 @@ class MatchDetailFragment : Fragment() {
         }
     }
 
-    // Pokazuje w polach to, co jest w kieszeni (drużyny, data, godzina).
+
     private fun showDraft() {
         binding.tvFormTitle.text = getString(
             if (existing == null) R.string.match_title_new else R.string.match_title_edit
@@ -138,7 +138,7 @@ class MatchDetailFragment : Fragment() {
         picker.show(childFragmentManager, "timePicker")
     }
 
-    // Składa dzień + godzinę w jedną liczbę (milisekundy) zapisywaną w bazie.
+
     private fun startTime(): Long? {
         val day = form.day ?: return null
         return Calendar.getInstance().apply {
@@ -169,7 +169,7 @@ class MatchDetailFragment : Fragment() {
         }
 
         val played = binding.cbPlayed.isChecked
-        // Wynik czytamy tylko dla meczu rozegranego. Dla zaplanowanego zostaje null.
+
         val homeScore = if (played) binding.etHomeScore.text.toString().trim().toIntOrNull() else null
         val awayScore = if (played) binding.etAwayScore.text.toString().trim().toIntOrNull() else null
 
@@ -185,7 +185,7 @@ class MatchDetailFragment : Fragment() {
             awayScore = awayScore
         )
 
-        // Wszystkie reguły sprawdza Rules.kt (przez Repository). Ekran tylko pokazuje wynik.
+
         vm.saveMatch(match) { error ->
             if (_binding != null) {
                 if (error == null) {

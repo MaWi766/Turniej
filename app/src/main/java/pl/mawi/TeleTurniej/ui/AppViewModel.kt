@@ -35,7 +35,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         .flatMapLatest { t -> if (t == null) flowOf(emptyList()) else repo.observeMatches(t.id) }
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
-    // Filtr terminarza: null = wszystkie drużyny, inaczej ID wybranej drużyny.
+
     val selectedTeamId = MutableStateFlow<Long?>(null)
 
     val matchItems: StateFlow<List<MatchItem>> =
@@ -51,7 +51,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             else StandingsCalculator.calculate(ts, ms, t.pointsForWin, t.pointsForDraw, t.pointsForLoss)
         }.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
-    // Wybrana w formularzu data turnieju (zanim zapiszesz). Przeżywa obrót ekranu.
+
     var tournamentDraftDate: Long? = null
 
     fun saveTournament(
@@ -83,7 +83,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun clearAll(onDone: () -> Unit) {
         viewModelScope.launch {
             repo.clearAll()
-            selectedTeamId.value = null     // wyczyść filtr terminarza
+            selectedTeamId.value = null
             tournamentDraftDate = null
             onDone()
         }

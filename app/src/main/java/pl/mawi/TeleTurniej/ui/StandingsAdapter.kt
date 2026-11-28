@@ -13,7 +13,7 @@ class StandingsAdapter : RecyclerView.Adapter<StandingsAdapter.RowHolder>() {
 
     class RowHolder(val binding: ItemStandingBinding) : RecyclerView.ViewHolder(binding.root)
 
-    // Podmienia dane i odświeża całą listę.
+
     fun submit(newRows: List<StandingRow>) {
         rows = newRows
         notifyDataSetChanged()
@@ -31,14 +31,14 @@ class StandingsAdapter : RecyclerView.Adapter<StandingsAdapter.RowHolder>() {
         val b = holder.binding
         val ctx = b.root.context
 
-        b.tvPos.text = (position + 1).toString()      // miejsce = pozycja na liście + 1
+        b.tvPos.text = (position + 1).toString()
         b.tvName.text = r.team.name
         b.tvPlayed.text = r.played.toString()
         b.tvWon.text = r.won.toString()
         b.tvDrawn.text = r.drawn.toString()
         b.tvLost.text = r.lost.toString()
         b.tvBalance.text = ctx.getString(R.string.standings_balance, r.scored, r.conceded)
-        // Różnica ze znakiem: +3, 0, -2
+
         b.tvDiff.text = if (r.difference > 0) "+${r.difference}" else r.difference.toString()
         b.tvPoints.text = r.points.toString()
     }

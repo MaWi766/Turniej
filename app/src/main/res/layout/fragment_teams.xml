@@ -5,7 +5,7 @@
     android:orientation="vertical"
     android:padding="16dp">
 
-    <!-- Pokazuje się, gdy turniej jeszcze nie istnieje -->
+
     <TextView
         android:id="@+id/tvNoTournament"
         android:layout_width="match_parent"
@@ -13,7 +13,7 @@
         android:text="@string/teams_no_tournament"
         android:visibility="gone" />
 
-    <!-- Wiersz: pole nazwy + przycisk Dodaj. Cały blok ukrywamy, gdy nie ma turnieju -->
+
     <LinearLayout
         android:id="@+id/addRow"
         android:layout_width="match_parent"
@@ -60,7 +60,7 @@
         android:textStyle="bold"
         android:visibility="gone" />
 
-    <!-- Lista i podpowiedź "pusta lista" leżą jedno na drugim; widać zawsze tylko jedno -->
+
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"

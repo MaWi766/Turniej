@@ -23,7 +23,7 @@ class StandingsFragment : Fragment() {
     private val vm: AppViewModel by activityViewModels()
     private val adapter = StandingsAdapter()
 
-    // Ostatnio otrzymane dane. render() na ich podstawie ustawia, co widać.
+
     private var tournament: Tournament? = null
     private var rows: List<StandingRow> = emptyList()
 
@@ -40,9 +40,7 @@ class StandingsFragment : Fragment() {
         binding.rvStandings.layoutManager = LinearLayoutManager(requireContext())
         binding.rvStandings.adapter = adapter
 
-        // Dwie niezależne subskrypcje. Każda zapamiętuje najnowsze dane i woła render().
-        // vm.standings jest wyliczane z meczów, więc po każdej zmianie wyniku
-        // dostajemy tu świeżą tabelę bez żadnego przycisku "odśwież".
+
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch {
@@ -62,13 +60,13 @@ class StandingsFragment : Fragment() {
         }
     }
 
-    // Jedno miejsce, które decyduje, co widać na ekranie.
+
     private fun render() {
         val t = tournament
         val emptyText: String? = when {
             t == null -> getString(R.string.standings_no_tournament)
             rows.isEmpty() -> getString(R.string.standings_no_teams)
-            else -> null   // są drużyny do pokazania
+            else -> null
         }
 
         binding.tvStandingsEmpty.visibility = if (emptyText == null) View.GONE else View.VISIBLE

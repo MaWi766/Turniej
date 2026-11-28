@@ -25,7 +25,7 @@ class TournamentFragment : Fragment() {
     private val binding get() = _binding!!
     private val vm: AppViewModel by activityViewModels()
 
-    // Czy formularz został już wypełniony danymi turnieju z bazy.
+
     private var formFilled = false
 
     override fun onCreateView(
@@ -38,7 +38,6 @@ class TournamentFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Po obrocie ekranu Android sam przywraca wpisany tekst, więc go nie nadpisujemy.
         formFilled = savedInstanceState != null
 
         if (savedInstanceState == null) {
@@ -57,7 +56,6 @@ class TournamentFragment : Fragment() {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 vm.tournament.collect { t ->
                     binding.tvHint.visibility = if (t == null) View.VISIBLE else View.GONE
-                    // Przycisk czyszczenia ma sens tylko wtedy, gdy turniej istnieje.
                     binding.btnClear.visibility = if (t == null) View.GONE else View.VISIBLE
                     if (!formFilled && t != null) {
                         fillForm(t)
@@ -79,7 +77,7 @@ class TournamentFragment : Fragment() {
         binding.etDuration.setText(t.matchDurationMin?.toString() ?: "")
     }
 
-    // Czysty formularz z wartościami domyślnymi (po wyczyszczeniu danych).
+
     private fun resetForm() {
         binding.etName.setText("")
         binding.etDiscipline.setText("")
@@ -133,7 +131,7 @@ class TournamentFragment : Fragment() {
                 if (error == null) {
                     binding.tvError.visibility = View.GONE
                     hideKeyboard()
-                    binding.root.smoothScrollTo(0, 0)   // przewiń na górę
+                    binding.root.smoothScrollTo(0, 0)
                     showMessage(R.string.tournament_saved)
                 } else {
                     showError(error)
@@ -158,7 +156,7 @@ class TournamentFragment : Fragment() {
             .show()
     }
 
-    // Pasek z komunikatem pokazany NAD dolnym menu (żeby nie był przysłonięty).
+
     private fun showMessage(textRes: Int) {
         val root = activity?.findViewById<View>(R.id.root) ?: return
         Snackbar.make(root, textRes, Snackbar.LENGTH_LONG)

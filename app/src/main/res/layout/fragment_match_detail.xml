@@ -43,7 +43,7 @@
                 android:inputType="none" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Data i godzina: pola tylko do kliknięcia (otwierają picker) -->
+
         <com.google.android.material.textfield.TextInputLayout
             style="?attr/textInputOutlinedStyle"
             android:layout_width="match_parent"
@@ -95,7 +95,7 @@
             android:layout_marginTop="12dp"
             android:text="@string/match_played" />
 
-        <!-- Wynik: widoczny tylko, gdy zaznaczono "Mecz rozegrany" -->
+
         <LinearLayout
             android:id="@+id/scoreBlock"
             android:layout_width="match_parent"
@@ -111,7 +111,7 @@
                 android:layout_marginEnd="4dp"
                 android:layout_weight="1"
                 android:hint="@string/match_home_score">
-                <!-- numberSigned pozwala wpisać minus, żeby aplikacja mogła pokazać odrzucenie ujemnego wyniku -->
+
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etHomeScore"
                     android:layout_width="match_parent"

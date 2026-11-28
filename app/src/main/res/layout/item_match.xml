@@ -11,7 +11,7 @@
     android:paddingEnd="16dp"
     android:paddingBottom="8dp">
 
-    <!-- Lewa kolumna: termin i boisko, drużyny, status (jedno pod drugim) -->
+
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
@@ -38,7 +38,7 @@
             android:textSize="13sp" />
     </LinearLayout>
 
-    <!-- Prawa kolumna: wynik, np. "2 : 0" -->
+
     <TextView
         android:id="@+id/tvScore"
         android:layout_width="wrap_content"

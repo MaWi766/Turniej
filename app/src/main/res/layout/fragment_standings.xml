@@ -5,7 +5,7 @@
     android:orientation="vertical"
     android:padding="8dp">
 
-    <!-- Nagłówek kolumn. Wagi takie same jak w item_standing.xml -->
+
     <LinearLayout
         android:id="@+id/headerRow"
         android:layout_width="match_parent"
@@ -97,7 +97,7 @@
             android:textStyle="bold" />
     </LinearLayout>
 
-    <!-- Lista i napis "pusto" leżą jedno na drugim; widać zawsze tylko jedno -->
+
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -118,7 +118,7 @@
             android:visibility="gone" />
     </FrameLayout>
 
-    <!-- Objaśnienie skrótów i zasad (zasady pochodzą z ustawień turnieju) -->
+
     <TextView
         android:id="@+id/tvRules"
         android:layout_width="match_parent"

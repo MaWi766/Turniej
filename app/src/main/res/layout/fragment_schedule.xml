@@ -5,7 +5,7 @@
     android:orientation="vertical"
     android:padding="16dp">
 
-    <!-- Filtr i przycisk generatora (ukrywane, gdy nie ma turnieju) -->
+
     <LinearLayout
         android:id="@+id/controls"
         android:layout_width="match_parent"
@@ -49,7 +49,7 @@
         android:textColor="?attr/colorError"
         android:visibility="gone" />
 
-    <!-- Lista i napis "pusto" leżą jedno na drugim; widać zawsze tylko jedno -->
+
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"

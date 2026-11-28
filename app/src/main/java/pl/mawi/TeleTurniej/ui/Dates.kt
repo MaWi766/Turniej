@@ -6,7 +6,7 @@ import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
 
-// Pomocnik do dat. Daty w bazie to liczby (milisekundy), a człowiek chce zobaczyć "17.11.2026".
+
 object Dates {
     private val locale = Locale("pl", "PL")
 
@@ -16,7 +16,7 @@ object Dates {
     fun dateTime(millis: Long): String =
         SimpleDateFormat("dd.MM.yyyy HH:mm", locale).format(Date(millis))
 
-    // Dzisiejsza północ (czas lokalny) jako liczba.
+
     fun todayMidnight(): Long = Calendar.getInstance().apply {
         set(Calendar.HOUR_OF_DAY, 0)
         set(Calendar.MINUTE, 0)
@@ -24,8 +24,7 @@ object Dates {
         set(Calendar.MILLISECOND, 0)
     }.timeInMillis
 
-    // Kalendarz wyboru daty liczy w UTC, więc te dwie funkcje przeliczają między strefami,
-    // żeby data nie przesunęła się o dzień.
+
     fun localToUtcMidnight(localMillis: Long): Long {
         val local = Calendar.getInstance().apply { timeInMillis = localMillis }
         return Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {

@@ -24,7 +24,7 @@ private object MatchDiff : DiffUtil.ItemCallback<MatchItem>() {
     }
 }
 
-// onClick to "funkcja do zawołania po dotknięciu wiersza". Dostajemy ją od ekranu.
+
 class MatchesAdapter(private val onClick: (MatchItem) -> Unit) :
     ListAdapter<MatchItem, MatchesAdapter.MatchViewHolder>(MatchDiff) {
 
@@ -59,6 +59,6 @@ class MatchesAdapter(private val onClick: (MatchItem) -> Unit) :
             ctx.getString(R.string.match_no_score)
         }
 
-        b.root.setOnClickListener { onClick(item) }   // dotknięcie wiersza = otwórz mecz
+        b.root.setOnClickListener { onClick(item) }
     }
 }

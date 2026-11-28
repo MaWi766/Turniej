@@ -22,9 +22,9 @@ class TeamsFragment : Fragment() {
 
     private var _binding: FragmentTeamsBinding? = null
     private val binding get() = _binding!!
-    private val vm: AppViewModel by activityViewModels()   // wspólna "tablica ogłoszeń"
+    private val vm: AppViewModel by activityViewModels()
 
-    // Adapter dostaje funkcję: "gdy ktoś kliknie kosz, zapytaj o potwierdzenie".
+
     private val adapter = TeamsAdapter { team -> confirmDelete(team) }
 
     override fun onCreateView(
@@ -37,16 +37,16 @@ class TeamsFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        binding.rvTeams.layoutManager = LinearLayoutManager(requireContext())  // lista pionowa
+        binding.rvTeams.layoutManager = LinearLayoutManager(requireContext())
         binding.rvTeams.adapter = adapter
 
         binding.btnAddTeam.setOnClickListener { addTeam() }
-        // Klawisz "gotowe" na klawiaturze działa jak przycisk Dodaj.
+
         binding.etTeamName.setOnEditorActionListener { _, actionId, _ ->
             if (actionId == EditorInfo.IME_ACTION_DONE) { addTeam(); true } else false
         }
 
-        // Obserwujemy jednocześnie turniej i drużyny. Gdy zmieni się któreś, odśwież ekran.
+
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 combine(vm.tournament, vm.teams) { t, teams -> (t != null) to teams }
@@ -55,8 +55,7 @@ class TeamsFragment : Fragment() {
         }
     }
 
-    // Ustawia, co ma być widoczne. Cały wygląd ekranu zależy tylko od dwóch rzeczy:
-    // "czy jest turniej" i "jaka jest lista drużyn".
+
     private fun render(hasTournament: Boolean, teams: List<Team>) {
         binding.tvNoTournament.visibility = if (hasTournament) View.GONE else View.VISIBLE
         binding.addRow.visibility = if (hasTournament) View.VISIBLE else View.GONE
@@ -69,13 +68,12 @@ class TeamsFragment : Fragment() {
     private fun addTeam() {
         val name = binding.etTeamName.text.toString()
         vm.addTeam(name) { error ->
-            // Ten kod wykona się po zakończeniu zapisu. Ekran mógł już zniknąć, stąd "?".
             _binding?.let { b ->
                 if (error == null) {
-                    b.etTeamName.text?.clear()            // wyczyść pole po sukcesie
+                    b.etTeamName.text?.clear()
                     b.tvTeamError.visibility = View.GONE
                 } else {
-                    b.tvTeamError.text = error            // pokaż komunikat z Rules.kt
+                    b.tvTeamError.text = error
                     b.tvTeamError.visibility = View.VISIBLE
                 }
             }
@@ -93,7 +91,7 @@ class TeamsFragment : Fragment() {
 
     override fun onDestroyView() {
         super.onDestroyView()
-        binding.rvTeams.adapter = null   // odłącz adapter od widoku, żeby nie wyciekała pamięć
+        binding.rvTeams.adapter = null
         _binding = null
     }
 }

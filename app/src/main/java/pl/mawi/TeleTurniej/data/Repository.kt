@@ -4,7 +4,7 @@ import android.database.sqlite.SQLiteConstraintException
 import pl.mawi.TeleTurniej.domain.RoundRobin
 import pl.mawi.TeleTurniej.domain.Rules
 
-// Funkcje zapisu zwracają null (sukces) albo tekst błędu dla użytkownika.
+
 class Repository(private val db: AppDatabase) {
 
     fun observeTournament() = db.tournamentDao().observeCurrent()
@@ -46,16 +46,15 @@ class Repository(private val db: AppDatabase) {
         val teamIds = db.teamDao().getByTournament(clean.tournamentId).map { it.id }.toSet()
         val all = db.matchDao().getByTournament(clean.tournamentId)
 
-        // Zapisana wcześniej wersja tego meczu (null, gdy mecz jest nowy).
+
         val previous = all.firstOrNull { it.id == clean.id }
 
-        // Czy termin i boisko zostały takie same jak w zapisanym meczu?
+
         val slotUnchanged = previous != null &&
                 previous.startTime == clean.startTime &&
                 previous.field.trim().equals(clean.field, ignoreCase = true)
 
-        // Gdy termin się nie zmienił, nie sprawdzamy konfliktów (pusta lista "innych meczów").
-        // Gdy się zmienił, porównujemy z pozostałymi meczami (bez edytowanego).
+
         val others = if (slotUnchanged) emptyList() else all.filter { it.id != clean.id }
 
         Rules.validateMatch(clean, teamIds, others, tournament.matchDurationMin)?.let { return it }
@@ -66,7 +65,7 @@ class Repository(private val db: AppDatabase) {
             "Nie udało się zapisać meczu (konflikt danych)."
         }
     }
-    // Usuwa turniej razem z drużynami i meczami (CASCADE w bazie).
+
     suspend fun clearAll() = db.tournamentDao().clearAll()
     suspend fun deleteMatch(match: Match) = db.matchDao().delete(match)
 

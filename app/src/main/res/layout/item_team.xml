@@ -8,7 +8,7 @@
     android:paddingStart="16dp"
     android:paddingEnd="8dp">
 
-    <!-- Nazwa drużyny: zajmuje całą wolną szerokość (weight=1) -->
+
     <TextView
         android:id="@+id/tvTeamName"
         android:layout_width="0dp"
@@ -16,7 +16,7 @@
         android:layout_weight="1"
         android:textSize="18sp" />
 
-    <!-- Przycisk kosza. contentDescription czyta czytnik ekranu dla niewidomych -->
+
     <ImageButton
         android:id="@+id/btnDelete"
         android:layout_width="48dp"
