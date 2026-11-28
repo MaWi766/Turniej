@@ -9,7 +9,7 @@ import android.widget.TextView
 import androidx.fragment.app.Fragment
 import pl.mawi.TeleTurniej.R
 
-// Tymczasowy ekran: sam napis na środku. Zastąpimy go prawdziwymi ekranami.
+
 class PlaceholderFragment : Fragment() {
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?

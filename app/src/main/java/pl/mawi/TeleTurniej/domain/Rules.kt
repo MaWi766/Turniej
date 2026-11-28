@@ -6,15 +6,14 @@ import pl.mawi.TeleTurniej.data.Team
 import kotlin.math.abs
 
 object Rules {
-    const val MAX_LENGTH = 40            // maks. długość nazw
-    const val MAX_DURATION_MIN = 1440    // maks. czas meczu: 24 godziny
+    const val MAX_LENGTH = 40
+    const val MAX_DURATION_MIN = 1440
 
-    // Każda funkcja walidująca zwraca tekst błędu albo null (czyli "wszystko w porządku").
 
     fun validateTournament(
         name: String, discipline: String,
         win: Int?, draw: Int?, loss: Int?,
-        durationMin: Int?                 // null = czas meczu nieokreślony
+        durationMin: Int?
     ): String? {
         val n = name.trim()
         val d = discipline.trim()
@@ -43,18 +42,18 @@ object Rules {
         }
     }
 
-    // Czy dwa mecze na tym samym boisku kolidują?
-    // durationMin = czas meczu z ustawień turnieju (albo null, gdy go nie ma).
+
+
     fun hasFieldConflict(match: Match, others: List<Match>, durationMin: Int?): Boolean {
-        val durationMs = durationMin?.let { it * 60_000L }   // minuty → milisekundy (albo null)
+        val durationMs = durationMin?.let { it * 60_000L }
         return others.any { o ->
             val sameField = o.field.trim().equals(match.field.trim(), ignoreCase = true)
             if (!sameField) {
                 false
             } else if (durationMs == null) {
-                o.startTime == match.startTime               // brak czasu: konflikt tylko przy tym samym starcie
+                o.startTime == match.startTime
             } else {
-                abs(o.startTime - match.startTime) < durationMs  // czas znany: sprawdzamy nachodzenie
+                abs(o.startTime - match.startTime) < durationMs
             }
         }
     }

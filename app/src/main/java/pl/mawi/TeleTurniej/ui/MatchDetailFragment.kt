@@ -189,7 +189,7 @@ class MatchDetailFragment : Fragment() {
         vm.saveMatch(match) { error ->
             if (_binding != null) {
                 if (error == null) {
-                    findNavController().popBackStack()   // sukces: wróć do Terminarza
+                    findNavController().popBackStack()
                 } else {
                     showError(error)
                 }
