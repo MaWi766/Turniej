@@ -70,6 +70,7 @@ class MatchDetailFragment : Fragment() {
         binding.cbPlayed.setOnCheckedChangeListener { _, _ -> updateScoreVisibility() }
         binding.btnSaveMatch.setOnClickListener { save() }
         binding.btnDeleteMatch.setOnClickListener { confirmDelete() }
+        if (vm.viewerMode.value) applyViewerMode()
     }
 
 
@@ -217,6 +218,15 @@ class MatchDetailFragment : Fragment() {
         binding.tvMatchError.visibility = View.VISIBLE
     }
 
+    private fun applyViewerMode() {
+        listOf<View>(
+            binding.actvHome, binding.actvAway, binding.etDay, binding.etTime,
+            binding.etField, binding.cbPlayed, binding.etHomeScore, binding.etAwayScore
+        ).forEach { it.isEnabled = false }
+        binding.btnSaveMatch.visibility = View.GONE
+        binding.btnDeleteMatch.visibility = View.GONE
+        binding.tvFormTitle.text = getString(R.string.match_title_view)
+    }
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null

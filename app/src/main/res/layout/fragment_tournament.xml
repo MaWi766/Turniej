@@ -11,6 +11,11 @@
         android:orientation="vertical"
         android:padding="16dp">
 
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/swViewer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/viewer_switch" />
 
         <TextView
             android:id="@+id/tvHint"

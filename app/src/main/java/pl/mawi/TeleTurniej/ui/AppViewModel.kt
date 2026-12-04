@@ -37,7 +37,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
 
     val selectedTeamId = MutableStateFlow<Long?>(null)
-
+    val viewerMode = MutableStateFlow(false)
     val matchItems: StateFlow<List<MatchItem>> =
         combine(teams, matches, selectedTeamId) { ts, ms, sel ->
             val names = ts.associate { it.id to it.name }

@@ -12,7 +12,6 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import pl.mawi.TeleTurniej.R
 import pl.mawi.TeleTurniej.data.Team
@@ -24,8 +23,11 @@ class TeamsFragment : Fragment() {
     private val binding get() = _binding!!
     private val vm: AppViewModel by activityViewModels()
 
-
     private val adapter = TeamsAdapter { team -> confirmDelete(team) }
+
+    private var hasTournament = false
+    private var teams: List<Team> = emptyList()
+    private var viewer = false
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -41,28 +43,45 @@ class TeamsFragment : Fragment() {
         binding.rvTeams.adapter = adapter
 
         binding.btnAddTeam.setOnClickListener { addTeam() }
-
         binding.etTeamName.setOnEditorActionListener { _, actionId, _ ->
             if (actionId == EditorInfo.IME_ACTION_DONE) { addTeam(); true } else false
         }
 
-
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                combine(vm.tournament, vm.teams) { t, teams -> (t != null) to teams }
-                    .collect { (hasTournament, teams) -> render(hasTournament, teams) }
+                launch {
+                    vm.tournament.collect { t ->
+                        hasTournament = t != null
+                        render()
+                    }
+                }
+                launch {
+                    vm.teams.collect { list ->
+                        teams = list
+                        adapter.submitList(list)
+                        render()
+                    }
+                }
+                launch {
+                    vm.viewerMode.collect { v ->
+                        viewer = v
+                        adapter.canDelete = !v
+                        render()
+                    }
+                }
             }
         }
     }
 
-
-    private fun render(hasTournament: Boolean, teams: List<Team>) {
+    private fun render() {
+        val canEdit = hasTournament && !viewer
         binding.tvNoTournament.visibility = if (hasTournament) View.GONE else View.VISIBLE
-        binding.addRow.visibility = if (hasTournament) View.VISIBLE else View.GONE
+        binding.addRow.visibility = if (canEdit) View.VISIBLE else View.GONE
+        if (!canEdit) binding.tvTeamError.visibility = View.GONE
         binding.tvTeamCount.visibility = if (hasTournament) View.VISIBLE else View.GONE
         binding.tvTeamCount.text = getString(R.string.teams_count, teams.size)
-        binding.tvEmpty.visibility = if (hasTournament && teams.isEmpty()) View.VISIBLE else View.GONE
-        adapter.submitList(teams)   // przekazuje nową listę adapterowi (DiffUtil robi resztę)
+        binding.tvEmpty.visibility =
+            if (hasTournament && teams.isEmpty()) View.VISIBLE else View.GONE
     }
 
     private fun addTeam() {

@@ -2,6 +2,7 @@ package pl.mawi.TeleTurniej.ui
 
 
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
@@ -17,7 +18,11 @@ private object TeamDiff : DiffUtil.ItemCallback<Team>() {
 
 class TeamsAdapter(private val onDelete: (Team) -> Unit) :
     ListAdapter<Team, TeamsAdapter.TeamViewHolder>(TeamDiff) {
-
+    var canDelete: Boolean = true
+        set(value) {
+            field = value
+            notifyDataSetChanged()
+        }
 
     class TeamViewHolder(val binding: ItemTeamBinding) : RecyclerView.ViewHolder(binding.root)
 
@@ -31,5 +36,6 @@ class TeamsAdapter(private val onDelete: (Team) -> Unit) :
         val team = getItem(position)
         holder.binding.tvTeamName.text = team.name
         holder.binding.btnDelete.setOnClickListener { onDelete(team) }
+        holder.binding.btnDelete.visibility = if (canDelete) View.VISIBLE else View.GONE
     }
 }

@@ -80,4 +80,8 @@
     <string name="tournament_clear_message">Turniej, wszystkie drużyny, mecze i wyniki zostaną trwale usunięte. Tej operacji nie można cofnąć.</string>
     <string name="tournament_cleared">Dane wyczyszczone. Możesz utworzyć nowy turniej.</string>
     <string name="match_cancel">Anuluj (wróć bez zapisywania)</string>
+    <string name="viewer_switch">Tryb widza (tylko podgląd)</string>
+    <string name="match_title_view">Szczegóły meczu</string>
+    <string name="standings_share">Udostępnij tabelę</string>
+    <string name="standings_share_chooser">Udostępnij tabelę przez</string>
 </resources>

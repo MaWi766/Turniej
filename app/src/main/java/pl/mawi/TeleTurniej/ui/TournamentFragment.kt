@@ -25,8 +25,9 @@ class TournamentFragment : Fragment() {
     private val binding get() = _binding!!
     private val vm: AppViewModel by activityViewModels()
 
-
     private var formFilled = false
+    private var current: Tournament? = null
+    private var viewer = false
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -52,18 +53,48 @@ class TournamentFragment : Fragment() {
         binding.btnSave.setOnClickListener { onSaveClicked() }
         binding.btnClear.setOnClickListener { confirmClear() }
 
+
+        binding.swViewer.setOnCheckedChangeListener { _, checked ->
+            vm.viewerMode.value = checked
+        }
+
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                vm.tournament.collect { t ->
-                    binding.tvHint.visibility = if (t == null) View.VISIBLE else View.GONE
-                    binding.btnClear.visibility = if (t == null) View.GONE else View.VISIBLE
-                    if (!formFilled && t != null) {
-                        fillForm(t)
-                        formFilled = true
+                launch {
+                    vm.tournament.collect { t ->
+                        current = t
+                        binding.tvHint.visibility = if (t == null) View.VISIBLE else View.GONE
+                        if (!formFilled && t != null) {
+                            fillForm(t)
+                            formFilled = true
+                        }
+                        updateControls()
+                    }
+                }
+                launch {
+                    vm.viewerMode.collect { v ->
+                        viewer = v
+                        if (binding.swViewer.isChecked != v) binding.swViewer.isChecked = v
+                        updateControls()
                     }
                 }
             }
         }
+    }
+
+    private fun updateControls() {
+        val editable = !viewer
+        binding.etName.isEnabled = editable
+        binding.etDiscipline.isEnabled = editable
+        binding.etDate.isEnabled = editable
+        binding.etWin.isEnabled = editable
+        binding.etDraw.isEnabled = editable
+        binding.etLoss.isEnabled = editable
+        binding.etDuration.isEnabled = editable
+        binding.btnSave.visibility = if (editable) View.VISIBLE else View.GONE
+        binding.btnClear.visibility =
+            if (editable && current != null) View.VISIBLE else View.GONE
+        if (!editable) binding.tvError.visibility = View.GONE
     }
 
     private fun fillForm(t: Tournament) {
@@ -76,7 +107,6 @@ class TournamentFragment : Fragment() {
         binding.etLoss.setText(t.pointsForLoss.toString())
         binding.etDuration.setText(t.matchDurationMin?.toString() ?: "")
     }
-
 
     private fun resetForm() {
         binding.etName.setText("")
@@ -92,10 +122,10 @@ class TournamentFragment : Fragment() {
     }
 
     private fun openDatePicker() {
-        val current = vm.tournamentDraftDate ?: Dates.todayMidnight()
+        val currentDate = vm.tournamentDraftDate ?: Dates.todayMidnight()
         val picker = MaterialDatePicker.Builder.datePicker()
             .setTitleText(getString(R.string.tournament_date))
-            .setSelection(Dates.localToUtcMidnight(current))
+            .setSelection(Dates.localToUtcMidnight(currentDate))
             .build()
         picker.addOnPositiveButtonClickListener { utcMillis ->
             val local = Dates.utcToLocalMidnight(utcMillis)
@@ -155,7 +185,6 @@ class TournamentFragment : Fragment() {
             }
             .show()
     }
-
 
     private fun showMessage(textRes: Int) {
         val root = activity?.findViewById<View>(R.id.root) ?: return

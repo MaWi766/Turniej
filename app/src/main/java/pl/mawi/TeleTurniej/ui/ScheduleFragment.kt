@@ -29,6 +29,7 @@ class ScheduleFragment : Fragment() {
     private var hasTournament = false
     private var teamCount = 0
     private var items: List<MatchItem> = emptyList()
+    private var viewer = false
 
 
     private var filterIds: List<Long?> = listOf(null)
@@ -88,6 +89,12 @@ class ScheduleFragment : Fragment() {
                         render()
                     }
                 }
+                launch {
+                    vm.viewerMode.collect { v ->
+                        viewer = v
+                        render()
+                    }
+                }
             }
         }
     }
@@ -114,7 +121,8 @@ class ScheduleFragment : Fragment() {
 
     private fun render() {
         binding.controls.visibility = if (hasTournament) View.VISIBLE else View.GONE
-
+        binding.btnGenerate.visibility = if (viewer) View.GONE else View.VISIBLE
+        binding.btnAddMatch.visibility = if (viewer) View.GONE else View.VISIBLE
         val emptyText: String? = when {
             !hasTournament -> getString(R.string.schedule_no_tournament)
             teamCount < 2 -> getString(R.string.schedule_need_teams)

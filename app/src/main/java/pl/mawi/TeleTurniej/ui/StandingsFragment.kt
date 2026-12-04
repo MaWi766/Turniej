@@ -15,7 +15,7 @@ import pl.mawi.TeleTurniej.R
 import pl.mawi.TeleTurniej.data.Tournament
 import pl.mawi.TeleTurniej.databinding.FragmentStandingsBinding
 import pl.mawi.TeleTurniej.domain.StandingRow
-
+import android.content.Intent
 class StandingsFragment : Fragment() {
 
     private var _binding: FragmentStandingsBinding? = null
@@ -39,7 +39,7 @@ class StandingsFragment : Fragment() {
 
         binding.rvStandings.layoutManager = LinearLayoutManager(requireContext())
         binding.rvStandings.adapter = adapter
-
+        binding.btnShare.setOnClickListener { shareStandings() }
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -75,6 +75,7 @@ class StandingsFragment : Fragment() {
         val showTable = emptyText == null && t != null
         binding.headerRow.visibility = if (showTable) View.VISIBLE else View.GONE
         binding.tvRules.visibility = if (showTable) View.VISIBLE else View.GONE
+        binding.btnShare.visibility = if (showTable) View.VISIBLE else View.GONE
         if (showTable && t != null) {
             binding.tvRules.text = getString(R.string.standings_legend) + "\n" +
                     getString(
@@ -84,6 +85,27 @@ class StandingsFragment : Fragment() {
         }
     }
 
+    private fun shareStandings() {
+        val t = tournament ?: return
+        val text = buildString {
+            appendLine("${t.name} (${t.discipline})")
+            appendLine("Tabela, stan na ${Dates.dateTime(System.currentTimeMillis())}")
+            appendLine()
+            rows.forEachIndexed { i, r ->
+                val diff = if (r.difference > 0) "+${r.difference}" else r.difference.toString()
+                appendLine(
+                    "${i + 1}. ${r.team.name}: ${r.points} pkt, " +
+                            "M ${r.played}, ${r.scored}:${r.conceded} ($diff)"
+                )
+            }
+        }
+        val intent = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_SUBJECT, t.name)
+            putExtra(Intent.EXTRA_TEXT, text)
+        }
+        startActivity(Intent.createChooser(intent, getString(R.string.standings_share_chooser)))
+    }
     override fun onDestroyView() {
         super.onDestroyView()
         binding.rvStandings.adapter = null
